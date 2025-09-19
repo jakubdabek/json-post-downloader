@@ -6,6 +6,7 @@ use tokio::io::AsyncWriteExt;
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+#[serde(deny_unknown_fields)]
 struct Post {
     id: u64,
     title: String,
