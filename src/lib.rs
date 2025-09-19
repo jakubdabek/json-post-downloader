@@ -22,7 +22,6 @@ pub async fn download_posts(endpoint: &str, output_dir: &Path) -> color_eyre::Re
         .await
         .wrap_err("Failed to read HTTP response")?;
 
-    // Deserialize posts without extracting all fields.
     let posts: Vec<Post> = serde_json::from_str(&resp).wrap_err("Incorrect JSON format")?;
 
     tokio::fs::create_dir_all(output_dir)
